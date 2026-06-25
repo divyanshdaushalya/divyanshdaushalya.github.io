@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priyansh & Deepika — Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@500;600&family=Jost:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#F2E1DD;
+    --ivory:#FBF6F0;
+    --rose:#D9A5A0;
+    --rose-deep:#C18984;
+    --sage:#9CAE93;
+    --sage-deep:#7E9574;
+    --plum:#5C3A47;
+    --gold:#C9A24B;
+    --paper:#FAF3EA;
+    --paper-shadow:rgba(92,58,71,0.18);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Jost',sans-serif;
+    background:var(--ivory);
+    color:var(--plum);
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ============ LANDING / ENVELOPE ============ */
+  #landing{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:radial-gradient(ellipse at 50% 30%, #F6E9E4 0%, #EFD9D2 45%, #E2C3BC 100%);
+    z-index:1000;
+    transition:opacity 0.7s ease, visibility 0.7s ease;
+    overflow:hidden;
+  }
+
+  #landing.hide{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+  }
+
+  .bg-bloom{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(2px);
+    opacity:0.5;
+    pointer-events:none;
+  }
+  .bloom1{width:280px;height:280px;background:radial-gradient(circle, rgba(156,174,147,0.35), transparent 70%); top:-60px; left:-60px;}
+  .bloom2{width:320px;height:320px;background:radial-gradient(circle, rgba(201,162,75,0.18), transparent 70%); bottom:-100px; right:-80px;}
+
+  .landing-inner{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:28px;
+    z-index:2;
+    padding:20px;
+  }
+
+  .landing-label{
+    font-family:'Cinzel', serif;
+    letter-spacing:0.28em;
+    font-size:11px;
+    color:var(--plum);
+    opacity:0.65;
+    text-transform:uppercase;
+  }
+
+  .envelope-wrap{
+    position:relative;
+    width:300px;
+    height:210px;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  .envelope-body{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(145deg,#FFFDF9,#F4E9E1);
+    border-radius:4px;
+    box-shadow:0 18px 40px var(--paper-shadow), 0 2px 6px rgba(92,58,71,0.12);
+    overflow:hidden;
+    z-index:0;
+  }
+
+  /* side and bottom flaps drawn as triangles using borders, for that classic envelope look */
+  .flap-left, .flap-right, .flap-bottom{
+    position:absolute;
+    width:0;
+    height:0;
+  }
+  .flap-left{
+    border-style:solid;
+    border-width:105px 150px 105px 0;
+    border-color:transparent #ECDAD0 transparent transparent;
+    left:0; top:0;
+    opacity:0.9;
+  }
+  .flap-right{
+    border-style:solid;
+    border-width:105px 0 105px 150px;
+    border-color:transparent transparent transparent #ECDAD0;
+    right:0; top:0;
+    opacity:0.9;
+  }
+  .flap-bottom{
+    border-style:solid;
+    border-width:0 150px 95px 150px;
+    border-color:transparent transparent #F6EBE3 transparent;
+    left:0; bottom:0;
+  }
+
+  .flap-top{
+    position:absolute;
+    top:0; left:0;
+    width:0; height:0;
+    border-style:solid;
+    border-width:115px 150px 0 150px;
+    border-color:#E7CFC5 transparent transparent transparent;
+    transform-origin:top center;
+    transition:transform 0.9s cubic-bezier(.6,-0.1,.2,1.3);
+    z-index:5;
+    filter:drop-shadow(0 4px 6px rgba(92,58,71,0.15));
+  }
+
+  .envelope-wrap.open .flap-top{
+    transform:rotateX(180deg);
+    z-index:1;
+  }
+
+  .seal{
+    position:absolute;
+    top:50%; left:50%;
+    transform:translate(-50%,-58%);
+    width:54px; height:54px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #DDB071, var(--gold) 60%, #A87E36 100%);
+    box-shadow:0 3px 8px rgba(92,58,71,0.35), inset 0 1px 3px rgba(255,255,255,0.4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Cinzel', serif;
+    font-size:17px;
+    color:#FFF8E9;
+    letter-spacing:0.04em;
+    z-index:6;
+    transition:opacity 0.4s ease, transform 0.5s ease;
+  }
+  .envelope-wrap.open .seal{
+    opacity:0;
+    transform:translate(-50%,-58%) scale(0.4) rotate(25deg);
+  }
+
+  .envelope-clip{
+    position:absolute;
+    inset:0;
+  }
+
+  .card-peek{
+    position:absolute;
+    left:50%;
+    bottom:0;
+    transform:translateX(-50%) translateY(40px);
+    width:236px;
+    height:150px;
+    background:var(--paper);
+    border:1px solid rgba(92,58,71,0.12);
+    border-radius:3px;
+    box-shadow:0 6px 18px rgba(92,58,71,0.2);
+    z-index:2;
+    opacity:0;
+    transition:transform 1.1s cubic-bezier(.2,.7,.2,1) 0.35s, opacity 0.5s ease 0.35s;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    text-align:center;
+  }
+
+  .envelope-wrap.open .card-peek{
+    opacity:1;
+    transform:translateX(-50%) translateY(-300px) scale(1.04);
+  }
+
+  .card-peek .card-names{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:22px;
+    color:var(--plum);
+  }
+  .card-peek .card-amp{
+    font-family:'Mrs Saint Delafield', cursive;
+    font-size:26px;
+    color:var(--rose-deep);
+    margin:2px 0;
+  }
+  .card-peek .card-date{
+    font-family:'Jost', sans-serif;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--sage-deep);
+    margin-top:8px;
+  }
+
+  .tap-hint{
+    font-family:'Jost', sans-serif;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--plum);
+    opacity:0.55;
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:0.45; transform:translateY(0);}
+    50%{opacity:0.85; transform:translateY(-3px);}
+  }
+  .envelope-wrap.open ~ .tap-hint, .landing-inner.opened .tap-hint{
+    opacity:0;
+  }
+
+  /* ============ MAIN CONTENT ============ */
+  #main-content{
+    opacity:0;
+    transition:opacity 1.2s ease;
+  }
+  #main-content.show{
+    opacity:1;
+  }
+
+  section{
+    position:relative;
+    padding:110px 24px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+
+  .divider{
+    width:1px;
+    height:46px;
+    background:linear-gradient(to bottom, transparent, var(--rose), transparent);
+    margin:0 auto 28px;
+  }
+
+  .eyebrow{
+    font-family:'Cinzel', serif;
+    font-size:11px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--sage-deep);
+    margin-bottom:18px;
+  }
+
+  /* HERO */
+  #hero{
+    min-height:100vh;
+    justify-content:center;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(156,174,147,0.16), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(217,165,160,0.22), transparent 50%),
+      var(--ivory);
+    padding-top:80px;
+    padding-bottom:80px;
+  }
+
+  .hero-names{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:clamp(42px,9vw,84px);
+    line-height:1.05;
+    color:var(--plum);
+  }
+  .hero-amp{
+    display:block;
+    font-family:'Mrs Saint Delafield', cursive;
+    font-size:clamp(36px,7vw,58px);
+    color:var(--rose-deep);
+    margin:6px 0;
+  }
+  .hero-sub{
+    margin-top:26px;
+    font-size:14px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--plum);
+    opacity:0.7;
+  }
+  .hero-date-block{
+    margin-top:40px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    font-family:'Cinzel', serif;
+    color:var(--sage-deep);
+  }
+  .hero-date-block .num{
+    font-size:46px;
+    line-height:1;
+  }
+  .hero-date-block .day-month{
+    text-align:left;
+    font-family:'Jost', sans-serif;
+    font-size:14px;
+    letter-spacing:0.1em;
+  }
+  .hero-date-block .day-month span{display:block;}
+  .hero-date-block .sep{width:1px; height:34px; background:var(--rose);}
+
+  .hero-venue{
+    margin-top:18px;
+    font-size:14px;
+    color:var(--plum);
+    opacity:0.75;
+    max-width:320px;
+  }
+
+  .floral-corner{
+    position:absolute;
+    width:140px;
+    opacity:0.5;
+    pointer-events:none;
+  }
+
+  /* STORY */
+  #story{
+    background:var(--blush);
+  }
+  .story-text{
+    max-width:560px;
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(19px,3vw,24px);
+    font-style:italic;
+    line-height:1.75;
+    color:var(--plum);
+  }
+  .story-sign{
+    margin-top:28px;
+    font-family:'Mrs Saint Delafield', cursive;
+    font-size:28px;
+    color:var(--rose-deep);
+  }
+
+  /* TIMELINE / EVENTS */
+  #events{
+    background:var(--ivory);
+    padding-bottom:130px;
+  }
+  .section-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size:clamp(32px,5vw,46px);
+    font-weight:500;
+    color:var(--plum);
+    margin-bottom:6px;
+  }
+  .section-kicker{
+    font-size:13px;
+    color:var(--plum);
+    opacity:0.6;
+    margin-bottom:56px;
+    max-width:440px;
+  }
+
+  .timeline{
+    position:relative;
+    width:100%;
+    max-width:680px;
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:50%;
+    top:8px;
+    bottom:8px;
+    width:1px;
+    background:linear-gradient(to bottom, transparent, var(--rose) 6%, var(--rose) 94%, transparent);
+    transform:translateX(-50%);
+  }
+
+  .event-row{
+    position:relative;
+    display:flex;
+    align-items:center;
+    width:100%;
+    min-height:128px;
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .event-row.in-view{ opacity:1; transform:translateY(0); }
+
+  .event-row:nth-child(odd) .event-card{ margin-right:auto; text-align:right; padding-right:44px; }
+  .event-row:nth-child(even) .event-card{ margin-left:auto; text-align:left; padding-left:44px; }
+
+  .event-card{ width:50%; }
+  .event-day{
+    font-family:'Cinzel', serif;
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--sage-deep);
+    margin-bottom:4px;
+  }
+  .event-name{
+    font-family:'Cormorant Garamond', serif;
+    font-size:26px;
+    font-weight:600;
+    color:var(--plum);
+  }
+  .event-time{
+    font-size:13px;
+    letter-spacing:0.08em;
+    color:var(--rose-deep);
+    margin-top:5px;
+  }
+
+  .event-marker{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:var(--ivory);
+    border:2px solid var(--rose);
+    z-index:2;
+  }
+  .event-row.in-view .event-marker{
+    background:var(--rose);
+  }
+
+  @media (max-width:640px){
+    .timeline::before{ left:18px; }
+    .event-row{ min-height:auto; padding:14px 0; }
+    .event-row:nth-child(odd) .event-card,
+    .event-row:nth-child(even) .event-card{
+      width:100%;
+      margin:0;
+      text-align:left !important;
+      padding-left:44px !important;
+      padding-right:0 !important;
+    }
+    .event-marker{ left:18px; }
+  }
+
+  /* VENUE */
+  #venue{
+    background:var(--sage);
+    color:var(--ivory);
+  }
+  #venue .eyebrow{ color:#E7EFE1; }
+  #venue .section-title{ color:var(--ivory); }
+  .venue-card{
+    margin-top:10px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:6px;
+    padding:38px 34px;
+    max-width:420px;
+    backdrop-filter:blur(2px);
+  }
+  .venue-name{
+    font-family:'Cormorant Garamond', serif;
+    font-size:28px;
+    margin-bottom:6px;
+  }
+  .venue-address{
+    font-size:14px;
+    opacity:0.9;
+    line-height:1.6;
+  }
+  .venue-link{
+    display:inline-block;
+    margin-top:20px;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ivory);
+    border:1px solid var(--ivory);
+    padding:11px 26px;
+    border-radius:30px;
+    text-decoration:none;
+    transition:background 0.3s ease, color 0.3s ease;
+  }
+  .venue-link:hover{ background:var(--ivory); color:var(--sage-deep); }
+
+  /* RSVP / CLOSING */
+  #rsvp{
+    background:var(--ivory);
+    padding-bottom:90px;
+  }
+  .rsvp-quote{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:clamp(18px,2.6vw,22px);
+    max-width:460px;
+    color:var(--plum);
+    opacity:0.85;
+    margin-bottom:30px;
+  }
+  .rsvp-names{
+    font-family:'Mrs Saint Delafield', cursive;
+    font-size:34px;
+    color:var(--rose-deep);
+    margin-top:10px;
+  }
+  .footer-note{
+    margin-top:50px;
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--plum);
+    opacity:0.4;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== LANDING / ENVELOPE ===================== -->
+<div id="landing">
+  <div class="bg-bloom bloom1"></div>
+  <div class="bg-bloom bloom2"></div>
+  <div class="landing-inner" id="landingInner">
+    <div class="landing-label">You are cordially invited</div>
+    <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open invitation envelope">
+      <div class="envelope-clip">
+        <div class="envelope-body"></div>
+        <div class="card-peek">
+          <div class="card-names">Priyansh</div>
+          <div class="card-amp">&amp;</div>
+          <div class="card-names">Deepika</div>
+          <div class="card-date">26 November 2026</div>
+        </div>
+      </div>
+      <div class="flap-left"></div>
+      <div class="flap-right"></div>
+      <div class="flap-bottom"></div>
+      <div class="flap-top"></div>
+      <div class="seal">P+D</div>
+    </div>
+    <div class="tap-hint">Tap the envelope to open</div>
+  </div>
+</div>
+
+<!-- ===================== MAIN CONTENT ===================== -->
+<div id="main-content">
+
+  <section id="hero">
+    <div class="eyebrow">Together with their families</div>
+    <h1 class="hero-names">
+      Priyansh
+      <span class="hero-amp">&amp;</span>
+      Deepika
+    </h1>
+    <div class="hero-sub">request the honour of your presence</div>
+
+    <div class="hero-date-block">
+      <div class="num">26</div>
+      <div class="sep"></div>
+      <div class="day-month">
+        <span>November</span>
+        <span>2026</span>
+      </div>
+    </div>
+
+    <div class="hero-venue">Hotel The Grand Jalsa, Bairagarh, Bhopal</div>
+  </section>
+
+  <section id="story">
+    <div class="divider"></div>
+    <div class="eyebrow">Our Story</div>
+    <p class="story-text">Two hearts, two families, one beautiful beginning. Join us as we celebrate the days leading up to forever — with laughter, colour, music, and love in every moment.</p>
+    <div class="story-sign">Priyansh &amp; Deepika</div>
+  </section>
+
+  <section id="events">
+    <div class="divider"></div>
+    <div class="eyebrow">Celebration Schedule</div>
+    <h2 class="section-title">The Festivities</h2>
+    <p class="section-kicker">A weekend of rituals and joy — here's where to find us.</p>
+
+    <div class="timeline" id="timeline">
+      <div class="event-row">
+        <div class="event-card">
+          <div class="event-day">25th November</div>
+          <div class="event-name">Oodni</div>
+          <div class="event-time">11:00 AM</div>
+        </div>
+        <div class="event-marker"></div>
+      </div>
+      <div class="event-row">
+        <div class="event-card">
+          <div class="event-day">25th November</div>
+          <div class="event-name">Mamera</div>
+          <div class="event-time">2:00 PM</div>
+        </div>
+        <div class="event-marker"></div>
+      </div>
+      <div class="event-row">
+        <div class="event-card">
+          <div class="event-day">25th November</div>
+          <div class="event-name">Haldi</div>
+          <div class="event-time">4:00 PM</div>
+        </div>
+        <div class="event-marker"></div>
+      </div>
+      <div class="event-row">
+        <div class="event-card">
+          <div class="event-day">25th November</div>
+          <div class="event-name">Sangeet</div>
+          <div class="event-time">7:00 PM</div>
+        </div>
+        <div class="event-marker"></div>
+      </div>
+      <div class="event-row">
+        <div class="event-card">
+          <div class="event-day">26th November</div>
+          <div class="event-name">Baraat</div>
+          <div class="event-time">11:00 AM</div>
+        </div>
+        <div class="event-marker"></div>
+      </div>
+      <div class="event-row">
+        <div class="event-card">
+          <div class="event-day">26th November</div>
+          <div class="event-name">Wedding</div>
+          <div class="event-time">2:00 PM</div>
+        </div>
+        <div class="event-marker"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="venue">
+    <div class="divider" style="background:linear-gradient(to bottom, transparent, var(--ivory), transparent);"></div>
+    <div class="eyebrow">Venue</div>
+    <h2 class="section-title">Where to Celebrate</h2>
+    <div class="venue-card">
+      <div class="venue-name">Hotel The Grand Jalsa</div>
+      <div class="venue-address">Bairagarh, Bhopal<br>Madhya Pradesh, India</div>
+      <a class="venue-link" href="https://www.google.com/maps/search/?api=1&query=Hotel+The+Grand+Jalsa+Bairagarh+Bhopal" target="_blank" rel="noopener">Get Directions</a>
+    </div>
+  </section>
+
+  <section id="rsvp">
+    <div class="divider"></div>
+    <div class="eyebrow">We Can't Wait</div>
+    <p class="rsvp-quote">Your presence is the greatest gift we could ask for. We look forward to celebrating this beautiful new chapter with you by our side.</p>
+    <div class="rsvp-names">Priyansh &amp; Deepika</div>
+    <div class="footer-note">26 · November · 2026 — Bhopal</div>
+  </section>
+
+</div>
+
+<script>
+  const envelope = document.getElementById('envelope');
+  const landing = document.getElementById('landing');
+  const landingInner = document.getElementById('landingInner');
+  const mainContent = document.getElementById('main-content');
+  let opened = false;
+
+  function openInvite(){
+    if(opened) return;
+    opened = true;
+    envelope.classList.add('open');
+    landingInner.classList.add('opened');
+
+    setTimeout(() => {
+      landing.classList.add('hide');
+      mainContent.classList.add('show');
+      document.body.style.overflow = 'auto';
+    }, 950);
+
+    setTimeout(() => {
+      landing.style.display = 'none';
+    }, 1700);
+  }
+
+  document.body.style.overflow = 'hidden';
+
+  envelope.addEventListener('click', openInvite);
+  envelope.addEventListener('keypress', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){ openInvite(); }
+  });
+
+  // Scroll-triggered timeline reveal
+  const rows = document.querySelectorAll('.event-row');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  rows.forEach(row => observer.observe(row));
+</script>
+
+</body>
+</html>
